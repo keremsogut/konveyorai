@@ -458,24 +458,24 @@ body {
 
 .servo-arm {
   position: absolute;
-  top: 14px;
-  left: 16px;
-  width: 56px;
+  top: 13px;
+  right: 16px;
+  width: 72px;
   height: 6px;
   background: var(--accent);
   border-radius: 4px;
-  transform-origin: left center;
-  transform: rotate(-25deg);
+  transform-origin: right center;
+  transform: rotate(-22deg);
   transition: transform 0.25s ease;
 }
 
 .servo-arm.to-defect {
-  transform: rotate(28deg);
+  transform: rotate(22deg);
   background: var(--defect);
 }
 
 .servo-arm.to-ok {
-  transform: rotate(-28deg);
+  transform: rotate(-22deg);
   background: var(--ok);
 }
 
