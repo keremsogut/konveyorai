@@ -37,7 +37,7 @@ function spawnProduct(type) {
   productsLayer.appendChild(el);
 
   const stageWidth = simStage.clientWidth;
-  const camX = stageWidth * 0.28;
+  const camX = stageWidth * 0.16;
   const servoX = stageWidth - 175;
   const binX = stageWidth - 85;
 
@@ -51,17 +51,20 @@ function spawnProduct(type) {
     const speed = 1.2 + (voltage - 3) * 0.45;
     x += speed;
 
-    // ESP32-CAM scan zone
+    // ESP32-CAM scan zone (at the start of the belt)
     if (!scanned && x >= camX - 10) {
       scanned = true;
       camBeam.classList.add('active');
       pcStatus.textContent = type === 'ok' ? 'Sağlam Ürün ✓' : 'Hatalı Ürün ✕';
       pcStatus.style.color = type === 'ok' ? '#34d399' : '#f87171';
 
-      arduinoLed.className = `arduino-led ${type}`;
-      servoArm.className = `servo-arm ${type === 'ok' ? 'to-ok' : 'to-defect'}`;
-
       setTimeout(() => camBeam.classList.remove('active'), 220);
+
+      // Servo motor activates 1.3 seconds after ESP32-CAM detects the product
+      setTimeout(() => {
+        arduinoLed.className = `arduino-led ${type}`;
+        servoArm.className = `servo-arm ${type === 'ok' ? 'to-ok' : 'to-defect'}`;
+      }, 1300);
     }
 
     // Servo diversion at end of belt
