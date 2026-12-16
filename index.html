@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akıllı Konveyör Bant | 3D Baskı & Görüntü İşleme Projesi</title>
+  <meta name="description" content="3D baskı ile üretilmiş, ESP32-CAM görüntü işleme ve Arduino Uno servo yönlendirmeli akıllı konveyör bant sistemi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>KONVEYÖR<span class="accent">AI</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#simulasyon">Canlı Simülasyon</a>
+        <a href="#mimari">Sistem Mimarisi</a>
+        <a href="#donanim">Donanım</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge">3D Baskı &bull; Görüntü İşleme &bull; Otomasyon</div>
+          <h1>Akıllı Konveyör Bant ve <span class="gradient-text">Otomatik Ürün Ayırma</span> Sistemi</h1>
+          <p class="hero-desc">
+            Tamamen 3D yazıcıdan basılmış mekanik gövde ve özel tasarım motor ucu dönüştürücüleri üzerine kurulu;
+            ESP32-CAM ile görüntü yakalayan, bilgisayar yazılımı ile sağlam/hatalı ayrımı yapan ve
+            Arduino Uno + Servo Motor ile ürünleri ilgili kutulara yönlendiren otonom sistem.
+          </p>
+          <div class="hero-actions">
+            <a href="#simulasyon" class="btn btn-primary">Sistemi Canlı Dene</a>
+            <a href="#mimari" class="btn btn-secondary">Nasıl Çalışır?</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-val">3D Baskı</span>
+              <span class="stat-label">Özel Tasarım Gövde &amp; Dönüştürücüler</span>
+            </div>
+            <div class="stat">
+              <span class="stat-val">ESP32-CAM</span>
+              <span class="stat-label">Gerçek Zamanlı Görüntü Aktarımı</span>
+            </div>
+            <div class="stat">
+              <span class="stat-val">Arduino + Servo</span>
+              <span class="stat-label">Çapraz Yönlendirme Mekanizması</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Simulation -->
+    <section id="simulasyon" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">İNTERAKTİF DEMO</span>
+          <h2>Sistem Nasıl Çalışıyor? (Canlı Simülasyon)</h2>
+          <p>Voltajı artırarak bant hızını değiştirin, sağlam veya hatalı ürün gönderip kamera ve servo tepkisini izleyin.</p>
+        </div>
+
+        <div class="sim-card">
+          <div class="sim-controls">
+            <div class="control-group">
+              <label for="voltageSlider">
+                Güç Kaynağı Voltajı: <strong id="voltageValue" class="mono">5.0 V</strong>
+              </label>
+              <input type="range" id="voltageSlider" min="3" max="9" step="0.5" value="5" />
+              <span class="control-hint">Voltaj arttıkça L298N üzerinden motora giden güç ve bant hızı artar.</span>
+            </div>
+
+            <div class="control-buttons">
+              <button id="spawnOkBtn" class="btn btn-ok">+ Sağlam Ürün Gönder</button>
+              <button id="spawnDefectBtn" class="btn btn-defect">+ Hatalı Ürün Gönder</button>
+              <button id="autoToggleBtn" class="btn btn-secondary">Otomatik Akış: Açık</button>
+            </div>
+          </div>
+
+          <!-- Conveyor Visual -->
+          <div class="sim-stage" id="simStage">
+            <!-- Top Devices -->
+            <div class="device-cam" id="camDevice">
+              <div class="device-label">ESP32-CAM</div>
+              <div class="cam-lens" id="camLens"></div>
+              <div class="cam-beam" id="camBeam"></div>
+            </div>
+
+            <div class="device-pc">
+              <div class="device-label">PC Yazılımı</div>
+              <div class="pc-status" id="pcStatus">Bekleniyor...</div>
+            </div>
+
+            <div class="device-arduino">
+              <div class="device-label">Arduino Uno</div>
+              <div class="arduino-led" id="arduinoLed"></div>
+            </div>
+
+            <!-- Belt -->
+            <div class="belt-wrapper">
+              <div class="belt-track" id="beltTrack"></div>
+              <div class="motor-badge">5V Sarı DC Motor + L298N</div>
+            </div>
+
+            <!-- Servo Arm at the end/middle -->
+            <div class="servo-unit">
+              <div class="servo-base">Servo</div>
+              <div class="servo-arm" id="servoArm"></div>
+            </div>
+
+            <!-- Bins -->
+            <div class="bins">
+              <div class="bin bin-ok">
+                <span class="bin-title">SAĞLAM KUTUSU</span>
+                <span class="bin-count mono" id="okCount">0</span>
+              </div>
+              <div class="bin bin-defect">
+                <span class="bin-title">HATALI KUTUSU</span>
+                <span class="bin-count mono" id="defectCount">0</span>
+              </div>
+            </div>
+
+            <!-- Products container -->
+            <div class="products-layer" id="productsLayer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture / Flow -->
+    <section id="mimari" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">SİSTEM MİMARİSİ</span>
+          <h2>Adım Adım Çalışma Prensibi</h2>
+          <p>Mekanik, elektronik ve yazılım katmanlarının uçtan uca haberleşme akışı.</p>
+        </div>
+
+        <div class="flow-grid">
+          <div class="flow-card">
+            <div class="flow-num">01</div>
+            <h3>Güç &amp; Hız Kontrolü</h3>
+            <p>
+              Güç kaynağından gelen enerji <strong>L298N motor sürücü</strong> modülüne ulaşır ve burada regüle edilir.
+              Regüle edilen enerji <strong>sarı DC redüktörlü 5V motora</strong> aktarılır. Voltaj artırıldığında bandın dönüş hızı da doğrudan artar.
+            </p>
+          </div>
+
+          <div class="flow-card">
+            <div class="flow-num">02</div>
+            <h3>3D Baskı Gövde &amp; Dönüştürücüler</h3>
+            <p>
+              Konveyör bandın tüm mekanik aksamı <strong>3D yazıcı</strong> ile üretilmiştir. Motor millerinin banda tam uyum sağlaması için
+              çeşitli <strong>motor ucu dönüştürücüleri</strong> özel olarak tasarlanıp basılmıştır.
+            </p>
+          </div>
+
+          <div class="flow-card">
+            <div class="flow-num">03</div>
+            <h3>Görüntü Yakalama &amp; Analiz</h3>
+            <p>
+              Bandı sürekli izleyen <strong>ESP32-CAM</strong>, kablo bağlantısı üzerinden bilgisayara görüntü aktarır.
+              Bilgisayardaki yazılım, geçen ürünün <strong>sağlam mı yoksa hatalı mı</strong> olduğunu ayrıştırır ve karar sinyali üretir.
+            </p>
+          </div>
+
+          <div class="flow-card">
+            <div class="flow-num">04</div>
+            <h3>Arduino &amp; Servo Yönlendirme</h3>
+            <p>
+              Bilgisayarla kablo üzerinden haberleşen <strong>Arduino Uno</strong> ayrıştırma sinyalini alır.
+              Bandın sonunda ve ortasında konumlanan <strong>servo motor</strong>, kolu çapraz şekilde yönlendirip yol açarak ürünün doğru kutuya düşmesini sağlar.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hardware Grid -->
+    <section id="donanim" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">DONANIM BİLEŞENLERİ</span>
+          <h2>Projede Kullanılan Parçalar</h2>
+        </div>
+
+        <div class="hw-grid">
+          <div class="hw-item">
+            <div class="hw-icon">🖨️</div>
+            <h4>3D Baskı Konveyör &amp; Parçalar</h4>
+            <p>Özel tasarım konveyör şasisi, makaralar ve motor ucu dönüştürücü adaptörler.</p>
+          </div>
+          <div class="hw-item">
+            <div class="hw-icon">⚡</div>
+            <h4>Güç Kaynağı &amp; L298N</h4>
+            <p>Voltaj regülasyonu ve DC motor hız/yön kontrolü sağlayan sürücü katı.</p>
+          </div>
+          <div class="hw-item">
+            <div class="hw-icon">⚙️</div>
+            <h4>5V Sarı DC Redüktörlü Motor</h4>
+            <p>Yüksek torklu redüktör yapısı ile konveyör bandı akıcı şekilde döndürür.</p>
+          </div>
+          <div class="hw-item">
+            <div class="hw-icon">📷</div>
+            <h4>ESP32-CAM</h4>
+            <p>Kablolu seri/veri bağlantısı ile bilgisayara kesintisiz ürün görüntüsü aktarır.</p>
+          </div>
+          <div class="hw-item">
+            <div class="hw-icon">🧠</div>
+            <h4>Arduino Uno</h4>
+            <p>Bilgisayardan gelen sağlam/hatalı sinyallerini işleyip servo motoru tetikler.</p>
+          </div>
+          <div class="hw-item">
+            <div class="hw-icon">🦾</div>
+            <h4>Servo Motor</h4>
+            <p>Bandın sonundaki çapraz yönlendirme kolunu hareket ettirerek ürünleri ayırır.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>3D Baskı Akıllı Konveyör Bant Projesi &bull; Sunum &amp; QR Demo Sayfası</p>
+      <a href="#" class="back-top">Yukarı Çık &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
