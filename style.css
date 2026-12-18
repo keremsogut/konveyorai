@@ -421,8 +421,8 @@ body {
 }
 
 @keyframes beltMove {
-  from { transform: translateX(0); }
-  to { transform: translateX(-52px); }
+  from { transform: translateX(-52px); }
+  to { transform: translateX(0); }
 }
 
 .motor-badge {

@@ -42,7 +42,7 @@ function spawnProduct(type) {
   const binX = stageWidth - 85;
 
   let x = 24;
-  let y = 118;
+  let y = 150;
   let scanned = false;
   let sorted = false;
 
@@ -70,7 +70,7 @@ function spawnProduct(type) {
     // Servo diversion at end of belt
     if (x >= servoX) {
       const progress = Math.min(1, (x - servoX) / Math.max(40, binX - servoX));
-      y = type === 'ok' ? 118 - progress * 22 : 118 + progress * 75;
+      y = type === 'ok' ? 150 - progress * 48 : 150 + progress * 48;
     }
 
     el.style.left = `${x}px`;
