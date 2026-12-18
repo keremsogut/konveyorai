@@ -709,9 +709,14 @@ html, body {
   --card: #ffffff;
   --text: #09090b;
   --text-muted: #52525b;
-  --accent: #00ffff;
-  --primary: #00ffff;
-  --border: rgba(0, 200, 200, 0.35);
+  --accent: #008b8b;
+  --primary: #008b8b;
+  --border: rgba(0, 139, 139, 0.35);
+}
+
+[data-theme="light"] .badge {
+  border-color: #008b8b;
+  color: #008b8b;
 }
 
 .navbar {
