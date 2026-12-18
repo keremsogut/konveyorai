@@ -60,11 +60,11 @@ function spawnProduct(type) {
 
       setTimeout(() => camBeam.classList.remove('active'), 220);
 
-      // Servo motor activates 1.3 seconds after ESP32-CAM detects the product
+      // Servo motor activates 5 seconds after ESP32-CAM detects the product
       setTimeout(() => {
         arduinoLed.className = `arduino-led ${type}`;
         servoArm.className = `servo-arm ${type === 'ok' ? 'to-ok' : 'to-defect'}`;
-      }, 1300);
+      }, 4650);
     }
 
     // Servo diversion at end of belt
