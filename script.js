@@ -109,3 +109,21 @@ setInterval(() => {
   const type = Math.random() > 0.35 ? 'ok' : 'defect';
   spawnProduct(type);
 }, 2400);
+
+// Karanlık / Aydınlık Tema Geçişi (Varsayılan: Karanlık)
+const themeToggle = document.getElementById('themeToggle');
+if (themeToggle) {
+  const themeIcon = themeToggle.querySelector('.theme-icon');
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem('konveyor-theme') || 'dark';
+  root.setAttribute('data-theme', savedTheme);
+  themeIcon.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+  themeToggle.addEventListener('click', () => {
+    const current = root.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('konveyor-theme', next);
+    themeIcon.textContent = next === 'dark' ? '☀️' : '🌙';
+  });
+}
